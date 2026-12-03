@@ -29,6 +29,16 @@ class MeetingResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Meeting';
 
+    public static function getModelLabel(): string
+    {
+        return __('meeting');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('meetings');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return MeetingForm::configure($schema);

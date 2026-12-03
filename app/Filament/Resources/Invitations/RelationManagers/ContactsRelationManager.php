@@ -18,6 +18,11 @@ class ContactsRelationManager extends RelationManager
 
     protected static ?string $relatedResource = InvitationResource::class;
 
+    public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
+    {
+        return __('Contacts');
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema

@@ -1,4 +1,9 @@
 {
+    "meeting": "mesyuarat",
+    "meetings": "mesyuarat",
+    "invitation": "jemputan",
+    "invitations": "jemputan",
+    "Contacts": "Pegawai Hubungan",
     "\"Attending\" button": "Butang \"Hadir\"",
     "\"Not attending\" button": "Butang \"Tidak hadir\"",
     "\"Representative\" button": "Butang \"Wakil\"",
@@ -309,6 +314,7 @@
     "Title": "Tajuk",
     "To": "Kepada",
     "Top of the page": "Bahagian atas halaman",
+    "Today's and upcoming meetings": "Mesyuarat hari ini dan akan datang",
     "Total Invited": "Jumlah Dijemput",
     "Tuan rumah": "Tuan rumah",
     "Tuan rumah (host) · seat 2": "Tuan rumah · kerusi 2",

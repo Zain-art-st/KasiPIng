@@ -2,27 +2,35 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\Invitation;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Database\Eloquent\Builder;
 
-class InvitationStatsOverview extends StatsOverviewWidget
+abstract class InvitationStatsOverview extends StatsOverviewWidget
 {
+    // How often the dashboard numbers refresh.
     protected ?string $pollingInterval = '5s';
-    protected function getStats(): array
-{
-    $standalone = fn () => Invitation::whereNull('meeting_id');
 
-    return [
-        Stat::make(__('Total Invited'), $standalone()->count()),
-        Stat::make(__('Attending'), $standalone()->where('attendance_status', 'attending')->count())
-            ->color('success'),
-        Stat::make(__('Representative'), $standalone()->where('attendance_status', 'representative_attending')->count())
-            ->color('info'),
-        Stat::make(__('Not Attending'), $standalone()->where('attendance_status', 'not_attending')->count())
-            ->color('danger'),
-        Stat::make(__('Pending'), $standalone()->where('attendance_status', 'pending')->count())
-            ->color('warning'),
-    ];
-}
+    protected static bool $isLazy = false;
+
+    protected int|array|null $columns = ['@xl' => 5, '!@lg' => 5];
+
+    abstract protected function invitations(): Builder;
+
+    protected function getStats(): array
+    {
+        $counts = $this->invitations()
+            ->toBase()
+            ->selectRaw('attendance_status, count(*) as total')
+            ->groupBy('attendance_status')
+            ->pluck('total', 'attendance_status');
+
+        return [
+            Stat::make(__('Total Invited'), $counts->sum()),
+            Stat::make(__('Attending'), $counts->get('attending', 0)),
+            Stat::make(__('Representative'), $counts->get('representative_attending', 0)),
+            Stat::make(__('Not Attending'), $counts->get('not_attending', 0)),
+            Stat::make(__('Pending'), $counts->get('pending', 0)),
+        ];
+    }
 }

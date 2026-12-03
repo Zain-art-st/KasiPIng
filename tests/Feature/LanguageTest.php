@@ -155,7 +155,8 @@ class LanguageTest extends TestCase
         $this->signIn();
 
         $this->from('/admin')->get(route('language.switch', 'ms'))->assertRedirect('/admin');
-        $this->get('/admin')->assertOk()->assertSee('Tetapan')->assertSee('Mesyuarat')->assertSee('English');
+        $this->get('/admin')->assertOk()->assertSee('Tetapan')->assertSee('Mesyuarat')->assertSee('English')
+            ->assertDontSeeText('Meeting');
     }
 
     public function test_every_admin_page_opens_in_malay(): void
